@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>brandoptics — Eye Clinic &amp; Glasses Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- FIXED STILL BACKGROUND (Stays locked while content scrolls upward) -->
+  <div class="fixed-bg" aria-hidden="true">
+    <div class="fixed-bg-reticle">
+      <svg viewBox="0 0 400 400" class="spin-slow" style="width:100%;height:100%;">
+        <circle cx="200" cy="200" r="190" fill="none" stroke="#141413" stroke-width="0.9" stroke-dasharray="4 6"/>
+        <circle cx="200" cy="200" r="140" fill="none" stroke="#141413" stroke-width="0.6"/>
+        <circle cx="200" cy="200" r="85" fill="none" stroke="#C5A46D" stroke-width="1.2"/>
+        <line x1="200" y1="0" x2="200" y2="400" stroke="#141413" stroke-width="0.5"/>
+        <line x1="0" y1="200" x2="400" y2="200" stroke="#141413" stroke-width="0.5"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Right-Side Section-by-Section Indicator -->
+  <aside class="section-dots" aria-label="Section Navigation">
+    <a href="#hero" class="section-dot active" title="01 · Focus Hero" data-dot="hero"></a>
+    <a href="#simulator" class="section-dot" title="02 · Vision Simulator" data-dot="simulator"></a>
+    <a href="#clinic" class="section-dot" title="03 · Eye Institute" data-dot="clinic"></a>
+    <a href="#atelier" class="section-dot" title="04 · Optical Store" data-dot="atelier"></a>
+    <a href="#doctors" class="section-dot" title="05 · Specialists" data-dot="doctors"></a>
+  </aside>
+
+  <!-- Custom Optical Lens Cursor -->
+  <div id="optical-cursor" aria-hidden="true">
+    <span id="optical-cursor-label">FOCUS</span>
+  </div>
+
+  <div class="scroll-stage">
+
+  <!-- Top Utility / Accessibility Bar -->
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <div class="utility-left">
+        <span><span class="pulse-dot"></span> OPEN TODAY: 8:30 AM – 7:00 PM</span>
+        <span>WALK-INS &amp; ONLINE BOOKINGS WELCOME</span>
+      </div>
+      <div class="utility-right">
+        <button id="toggle-motion" class="utility-btn" data-cursor="A11Y">Reduce Motion: OFF</button>
+        <button id="toggle-contrast" class="utility-btn" data-cursor="A11Y">High Contrast: OFF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" data-cursor="HOME">
+        <div class="brand-iris">
+          <div class="brand-pupil"></div>
+          <div class="brand-glint"></div>
+        </div>
+        <div>
+          <span class="brand-name" style="letter-spacing:0.06em;">brandoptics</span>
+          <span class="brand-sub">Eye Clinic &amp; Glasses Store</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#simulator" data-cursor="TEST">Vision Check</a>
+        <a href="#clinic" data-cursor="CLINIC">Eye Clinic</a>
+        <a href="#atelier" data-cursor="SHOP">Shop Glasses</a>
+        <a href="#doctors" data-cursor="TEAM">Our Doctors</a>
+      </nav>
+
+      <div class="header-actions">
+        <button onclick="openCart()" class="bag-btn" data-cursor="BAG" aria-label="Open shopping cart">
+          <span>CART</span>
+          <span id="cart-count" class="bag-badge">0</span>
+        </button>
+        <button onclick="openBooking()" class="btn btn-primary btn-sm header-book-btn" data-cursor="BOOK">
+          Book Eye Test
+        </button>
+        <button onclick="openMobileMenu()" class="mobile-menu-btn" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-nav-drawer" class="mobile-nav-drawer hidden" onclick="if(event.target===this) closeMobileMenu()">
+    <div class="mobile-nav-panel">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="brand-name" style="letter-spacing:0.06em;">brandoptics</span>
+          <button onclick="closeMobileMenu()" class="modal-close" style="position:static;" aria-label="Close menu">✕</button>
+        </div>
+        <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+          <a href="#hero" onclick="closeMobileMenu()">Home</a>
+          <a href="#simulator" onclick="closeMobileMenu()">Vision Check</a>
+          <a href="#clinic" onclick="closeMobileMenu()">Eye Clinic</a>
+          <a href="#atelier" onclick="closeMobileMenu()">Shop Glasses</a>
+          <a href="#doctors" onclick="closeMobileMenu()">Our Doctors</a>
+        </nav>
+      </div>
+      <button onclick="closeMobileMenu(); openBooking();" class="btn btn-primary" style="width:100%;">
+        Book an Eye Test →
+      </button>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="hero snap-section">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-pill">
+          <span class="pulse-dot"></span>
+          Eye Clinic + Full Glasses Store
+        </div>
+
+        <div id="hero-focus-target" style="transition: filter 0.15s ease;">
+          <h1 class="hero-title">
+            Clear Vision.<br />
+            <em>Great Glasses.</em> <span class="underline-gold">One Place.</span>
+          </h1>
+          <p class="hero-desc">
+            Friendly eye doctors, fast and painless eye exams, laser vision care, and stylish prescription glasses—all under one roof at <strong>brandoptics</strong>.
+          </p>
+        </div>
+
+        <div class="hero-ctas">
+          <button onclick="openBooking()" class="btn btn-primary" data-cursor="BOOK">
+            Book an Eye Exam →
+          </button>
+          <a href="#atelier" class="btn btn-outline" data-cursor="SHOP">
+            Shop Glasses &amp; Frames
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num">14,000+</div>
+            <span class="stat-label">Happy Patients</span>
+          </div>
+          <div>
+            <div class="stat-num">Same Day</div>
+            <span class="stat-label">Eye Exams</span>
+          </div>
+          <div>
+            <div class="stat-num">100%</div>
+            <span class="stat-label">Prescription Fit</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Focus Slider Card -->
+      <div class="calibration-card">
+        <div class="calibration-head">
+          <div>
+            <span class="eyebrow">Try Our Focus Tool</span>
+            <h2 class="calibration-title">Slide to Focus Clear</h2>
+          </div>
+          <span id="diopter-badge" class="diopter-badge">0.00 · Clear</span>
+        </div>
+
+        <div class="snellen-box">
+          <div id="hero-snellen" style="transition: filter 0.15s ease;">
+            <div class="snellen-1">E</div>
+            <div class="snellen-2">F P</div>
+            <div class="snellen-3">T O Z</div>
+            <div class="snellen-4">L P E D · CLEAR</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="slider-labels">
+            <span>Blurry Far</span>
+            <strong>Sharp Focus</strong>
+            <span>Blurry Near</span>
+          </div>
+          <input id="hero-diopter-slider" type="range" min="-4" max="4" step="0.25" value="0" class="optical-slider" aria-label="Adjust focus clarity" />
+          <p class="slider-hint">
+            Move the slider to see how blurry vision looks—then bring it back to the center for <strong>crystal-clear sight</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE VISION SIMULATOR & "AM I A CANDIDATE?" QUIZ -->
+  <section id="simulator" class="snap-section">
+    <div class="container">
+      <div class="section-sheet">
+      <div class="section-head focus-reveal">
+        <div>
+          <span class="eyebrow">Quick Online Vision Check</span>
+          <h2 class="section-title">How Do Your Eyes Feel?</h2>
+        </div>
+        <div class="tab-switcher">
+          <button id="tab-sim-btn" onclick="switchLabTab('sim')" class="tab-btn active" data-cursor="SIM">See Eye Conditions</button>
+          <button id="tab-quiz-btn" onclick="switchLabTab('quiz')" class="tab-btn" data-cursor="QUIZ">Quick 4-Step Quiz</button>
+        </div>
+      </div>
+
+      <!-- PANEL 1: VISION SIMULATOR -->
+      <div id="lab-panel-sim" class="sim-grid focus-reveal">
+        <div class="sim-controls">
+          <div>
+            <span class="eyebrow">Tap to Preview</span>
+            <div class="cond-list">
+              <button onclick="setVisionCondition('clear', this)" class="cond-btn active" data-cursor="VIEW">
+                <div class="cond-top">
+                  <span>Clear 20/20 Vision</span>
+                  <span class="cond-tag">CLEAR</span>
+                </div>
+                <p class="cond-desc">Sharp, comfortable sight both near and far.</p>
+              </button>
+              <button onclick="setVisionCondition('myopia', this)" class="cond-btn" data-cursor="VIEW">
+                <div class="cond-top">
+                  <span>Blurry Far Away</span>
+                  <span class="cond-tag">NEARSIGHTED</span>
+                </div>
+                <p class="cond-desc">Road signs, TV, and faces across the room look blurry.</p>
+              </button>
+              <button onclick="setVisionCondition('astigmatism', this)" class="cond-btn" data-cursor="VIEW">
+                <div class="cond-top">
+                  <span>Night Glare &amp; Shadows</span>
+                  <span class="cond-tag">ASTIGMATISM</span>
+                </div>
+                <p class="cond-desc">Double edges on text and bright halos around headlights.</p>
+              </button>
+              <button onclick="setVisionCondition('presbyopia', this)" class="cond-btn" data-cursor="VIEW">
+                <div class="cond-top">
+                  <span>Hard to Read Up Close</span>
+                  <span class="cond-tag">AGE 40+</span>
+                </div>
+                <p class="cond-desc">Having to hold your phone or menu farther away to read.</p>
+              </button>
+            </div>
+          </div>
+          <button onclick="switchLabTab('quiz')" class="btn btn-outline" style="width:100%;" data-cursor="QUIZ">
+            Take 30-Second Eye Quiz →
+          </button>
+        </div>
+
+        <div class="sim-viewport-card">
+          <div class="sim-bar">
+            <span>BRANDOPTICS VISION PREVIEW</span>
+            <span id="sim-status-tag" class="sim-status">VIEW: CLEAR 20/20</span>
+          </div>
+
+          <div id="sim-viewport" class="sim-stage sim-clear">
+            <span class="eyebrow" style="color:var(--gold);">Live Sight Preview</span>
+            <h3>See Every Detail.<br />Day &amp; Night.</h3>
+            <p class="sim-stage-code">D E F P O T E C · SHARP</p>
+          </div>
+
+          <div class="sim-footer">
+            <span id="sim-recommendation">Tip: Get a quick yearly eye check to keep your eyes healthy.</span>
+            <button onclick="openBooking('Full Eye Exam')" class="link-gold" data-cursor="BOOK">
+              Book Eye Check →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: CANDIDACY QUIZ -->
+      <div id="lab-panel-quiz" class="quiz-card hidden">
+        <div class="quiz-inner">
+          <div class="quiz-meta">
+            <span id="quiz-step-label">STEP 01 / 04</span>
+            <span id="quiz-progress-pct">25%</span>
+          </div>
+          <div class="progress-track">
+            <div id="quiz-progress-bar" class="progress-fill" style="width:25%;"></div>
+          </div>
+          <div id="quiz-container"></div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EYE INSTITUTE (CLINICAL SERVICES) -->
+  <section id="clinic" class="clinic-section snap-section">
+    <div class="container">
+      <div class="section-sheet-dark">
+      <div class="section-head focus-reveal">
+        <div>
+          <span class="eyebrow" style="color:var(--gold);">Our Eye Clinic</span>
+          <h2 class="section-title">Simple, Modern Eye Care</h2>
+        </div>
+        <p class="section-subtitle">
+          Whether you need a routine checkup, new prescription, or laser vision treatment, our clinic makes every visit calm, fast, and easy to understand.
+        </p>
+      </div>
+
+      <div class="services-grid focus-reveal">
+        <div class="service-card">
+          <div>
+            <span class="service-num">01 · LASER CARE</span>
+            <h3>Laser Vision Correction</h3>
+            <p>Quick, painless laser treatments (LASIK &amp; SMILE) to help you see clearly without glasses or contacts.</p>
+          </div>
+          <button onclick="openBooking('Laser Vision Consultation')" class="link-gold" style="text-align:left;margin-top:24px;" data-cursor="BOOK">
+            Book Free Check →
+          </button>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <span class="service-num">02 · EYE EXAMS</span>
+            <h3>Full Eye Health Scan</h3>
+            <p>A complete 3D picture of the back of your eye to catch eye problems early and get your exact prescription.</p>
+          </div>
+          <button onclick="openBooking('Full Eye Exam')" class="link-gold" style="text-align:left;margin-top:24px;" data-cursor="BOOK">
+            Book Eye Exam →
+          </button>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <span class="service-num">03 · LENS CARE</span>
+            <h3>Cataract &amp; Clear Lens Care</h3>
+            <p>Gentle replacement of cloudy lenses so colors look bright and reading feels effortless again.</p>
+          </div>
+          <button onclick="openBooking('Cataract & Lens Care')" class="link-gold" style="text-align:left;margin-top:24px;" data-cursor="BOOK">
+            Talk to a Doctor →
+          </button>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <span class="service-num">04 · COMFORT</span>
+            <h3>Dry &amp; Tired Eye Relief</h3>
+            <p>Soothing treatments for burning, gritty, or screen-tired eyes so your eyes stay comfortable all day.</p>
+          </div>
+          <button onclick="openBooking('Dry Eye Relief')" class="link-gold" style="text-align:left;margin-top:24px;" data-cursor="BOOK">
+            Book Relief Visit →
+          </button>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FULL OPTICAL STORE (THE ATELIER) -->
+  <section id="atelier" class="snap-section">
+    <div class="container">
+      <div class="section-sheet">
+      <div class="section-head focus-reveal">
+        <div>
+          <span class="eyebrow">brandoptics Store</span>
+          <h2 class="section-title">Shop Prescription Glasses</h2>
+        </div>
+
+        <div class="filter-bar">
+          <button onclick="filterProducts('all', this)" class="filter-btn active" data-cursor="FILTER">All Frames</button>
+          <button onclick="filterProducts('optical', this)" class="filter-btn" data-cursor="FILTER">Everyday</button>
+          <button onclick="filterProducts('sun', this)" class="filter-btn" data-cursor="FILTER">Sunglasses</button>
+          <button onclick="filterProducts('titanium', this)" class="filter-btn" data-cursor="FILTER">Lightweight Metal</button>
+          <button onclick="filterProducts('acetate', this)" class="filter-btn" data-cursor="FILTER">Classic Frame</button>
+        </div>
+      </div>
+
+      <div id="product-grid" class="product-grid focus-reveal"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIALISTS -->
+  <section id="doctors" class="doctors-section snap-section">
+    <div class="container">
+      <div class="section-sheet">
+      <div style="text-align:center;max-width:620px;margin:0 auto;" class="focus-reveal">
+        <span class="eyebrow">Friendly Experts</span>
+        <h2 class="section-title">Meet Your Eye Care Team</h2>
+      </div>
+
+      <div class="doctors-grid focus-reveal">
+        <div class="doctor-card">
+          <div class="doctor-avatar">EV</div>
+          <h3>Dr. Elena Vance, MD</h3>
+          <div class="doctor-role">Lead Eye Surgeon</div>
+          <p>Over 14,000 successful laser eye and lens procedures. Known for calm, clear explanations every step of the way.</p>
+        </div>
+
+        <div class="doctor-card">
+          <div class="doctor-avatar">MT</div>
+          <h3>Dr. Marcus Thorne, OD</h3>
+          <div class="doctor-role">Senior Eye Doctor</div>
+          <p>Helps patients with blurry vision, astigmatism, contact lenses, and yearly full eye health checkups.</p>
+        </div>
+
+        <div class="doctor-card">
+          <div class="doctor-avatar">SK</div>
+          <h3>Soraia Klein</h3>
+          <div class="doctor-role">Eyewear Fit Specialist</div>
+          <p>Helps you pick the right frame shape and comfortable lenses tailored to your face and daily routine.</p>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" style="scroll-snap-align:end;">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="brand-name" style="color:var(--bg);margin-bottom:12px;letter-spacing:0.06em;">brandoptics</span>
+          <p style="font-size:0.9rem;max-width:340px;">
+            Your neighborhood eye clinic and modern glasses store. Clear eye exams, friendly doctors, and frames you will love wearing.
+          </p>
+        </div>
+        <div>
+          <div class="footer-heading">Opening Hours</div>
+          <p style="font-size:0.9rem;">Mon – Fri: 8:30 AM – 7:00 PM</p>
+          <p style="font-size:0.9rem;">Saturday: 10:00 AM – 5:00 PM</p>
+          <p style="font-size:0.85rem;opacity:0.6;">Sunday: By Appointment</p>
+        </div>
+        <div>
+          <div class="footer-heading">Contact Us</div>
+          <p style="font-size:0.9rem;">+1 (212) 555-0194</p>
+          <p style="font-size:0.9rem;">hello@brandoptics.com</p>
+          <button onclick="openBooking()" class="link-gold" style="margin-top:10px;">Book a Visit →</button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 brandoptics — Eye Clinic &amp; Glasses Store</span>
+        <span>SIMPLE · CLEAR · MODERN</span>
+      </div>
+    </div>
+  </footer>
+  </div><!-- /.scroll-stage -->
+
+  <!-- PRESCRIPTION LENS CONFIGURATOR MODAL -->
+  <div id="product-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <button onclick="closeProductModal()" class="modal-close" aria-label="Close">✕</button>
+      <div id="modal-product-content"></div>
+    </div>
+  </div>
+
+  <!-- CONCIERGE APPOINTMENT BOOKING MODAL -->
+  <div id="booking-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <button onclick="closeBooking()" class="modal-close" aria-label="Close">✕</button>
+      <span class="eyebrow">brandoptics Booking</span>
+      <h3 class="section-title" style="font-size:2rem;margin-bottom:22px;">Book Your Visit</h3>
+
+      <form id="booking-form" onsubmit="submitBooking(event)">
+        <div class="form-group">
+          <label class="form-label">What do you need?</label>
+          <select id="booking-service" class="form-control">
+            <option>Full Eye Exam</option>
+            <option>Laser Vision Consultation</option>
+            <option>Cataract &amp; Lens Care</option>
+            <option>Dry Eye Relief</option>
+            <option>Glasses Fitting &amp; Styling</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Choose a Doctor</label>
+            <select id="booking-doctor" class="form-control">
+              <option>Dr. Elena Vance, MD</option>
+              <option>Dr. Marcus Thorne, OD</option>
+              <option>Soraia Klein (Eyewear Fit)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pick a Date</label>
+            <input type="date" id="booking-date" required class="form-control" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input type="text" id="booking-name" required placeholder="Alex Morgan" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Visit Preference</label>
+          <select class="form-control">
+            <option>Relaxed Visit + Coffee on Arrival</option>
+            <option>Quick Express Check-In</option>
+            <option>Eye Exam + Try On New Frames</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;">
+          Confirm Booking
+        </button>
+      </form>
+
+      <div id="booking-confirmation" class="hidden" style="text-align:center;padding:24px 0;">
+        <div style="width:56px;height:56px;border-radius:50%;background:var(--sage);color:var(--bg);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">✓</div>
+        <h4 class="section-title" style="font-size:2rem;margin-bottom:10px;">You're All Set!</h4>
+        <p id="booking-summary" style="color:var(--muted);font-size:0.94rem;margin-bottom:24px;"></p>
+        <button onclick="closeBooking()" class="btn btn-primary btn-sm">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER SHOPPING BAG DRAWER -->
+  <div id="cart-drawer" class="drawer-backdrop hidden">
+    <div class="drawer-panel">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--border);">
+          <h3 style="font-family:var(--font-serif);font-size:1.7rem;font-weight:400;">Your Shopping Cart</h3>
+          <button onclick="closeCart()" class="modal-close" style="position:static;" aria-label="Close">✕</button>
+        </div>
+        <div id="cart-items" style="margin-top:20px;max-height:60vh;overflow-y:auto;"></div>
+      </div>
+
+      <div style="border-top:1px solid var(--border);padding-top:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <span class="eyebrow" style="color:var(--muted);">Total</span>
+          <span id="cart-subtotal" style="font-family:var(--font-serif);font-size:1.8rem;">$0</span>
+        </div>
+        <button onclick="checkoutCart()" class="btn btn-primary" style="width:100%;">
+          Place Order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. CUSTOM OPTICAL LENS CURSOR
+    const cursor = document.getElementById('optical-cursor');
+    const cursorLabel = document.getElementById('optical-cursor-label');
+    let mouseX = -100, mouseY = -100, curX = -100, curY = -100;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+    function animateCursor() {
+      curX += (mouseX - curX) * 0.18;
+      curY += (mouseY - curY) * 0.18;
+      cursor.style.left = curX + 'px';
+      cursor.style.top = curY + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    document.addEventListener('mouseover', (e) => {
+      const target = e.target.closest('[data-cursor]');
+      if (target) {
+        cursor.classList.add('is-active');
+        cursorLabel.textContent = target.getAttribute('data-cursor');
+      } else {
+        cursor.classList.remove('is-active');
+      }
+    });
+
+    // Accessibility Toggles
+    document.getElementById('toggle-motion').addEventListener('click', function () {
+      document.body.classList.toggle('reduced-motion');
+      this.textContent = `Reduce Motion: ${document.body.classList.contains('reduced-motion') ? 'ON' : 'OFF'}`;
+    });
+    document.getElementById('toggle-contrast').addEventListener('click', function () {
+      document.body.classList.toggle('high-contrast');
+      this.textContent = `High Contrast: ${document.body.classList.contains('high-contrast') ? 'ON' : 'OFF'}`;
+    });
+
+    // 2. BLUR-TO-CLARITY SCROLL REVEAL & SECTION DOT TRACKER
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('in-view');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.focus-reveal').forEach((el) => observer.observe(el));
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          document.querySelectorAll('.section-dot').forEach((dot) => {
+            dot.classList.toggle('active', dot.getAttribute('data-dot') === id);
+          });
+        }
+      });
+    }, { threshold: 0.45 });
+    document.querySelectorAll('.snap-section').forEach((sec) => sectionObserver.observe(sec));
+
+    // 3. HERO DIOPTER FOCUS SLIDER
+    const diopterSlider = document.getElementById('hero-diopter-slider');
+    const diopterBadge = document.getElementById('diopter-badge');
+    const heroTarget = document.getElementById('hero-focus-target');
+    const heroSnellen = document.getElementById('hero-snellen');
+
+    diopterSlider.addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      const blurPx = Math.abs(val) * 1.45;
+      const sign = val > 0 ? '+' : '';
+      const status = val === 0 ? '20/20' : (Math.abs(val) <= 1 ? '20/40' : 'BLURRED');
+      diopterBadge.textContent = `${sign}${val.toFixed(2)} D · ${status}`;
+      heroTarget.style.filter = `blur(${blurPx * 0.55}px)`;
+      heroSnellen.style.filter = `blur(${blurPx}px)`;
+    });
+
+    // 4. DIAGNOSTIC LAB TABS & SIMULATOR
+    function switchLabTab(tab) {
+      const simPanel = document.getElementById('lab-panel-sim');
+      const quizPanel = document.getElementById('lab-panel-quiz');
+      const simBtn = document.getElementById('tab-sim-btn');
+      const quizBtn = document.getElementById('tab-quiz-btn');
+
+      if (tab === 'sim') {
+        simPanel.classList.remove('hidden');
+        quizPanel.classList.add('hidden');
+        simBtn.classList.add('active');
+        quizBtn.classList.remove('active');
+      } else {
+        simPanel.classList.add('hidden');
+        quizPanel.classList.remove('hidden');
+        quizBtn.classList.add('active');
+        simBtn.classList.remove('active');
+        renderQuizStep();
+      }
+    }
+
+    function setVisionCondition(cond, btn) {
+      document.querySelectorAll('.cond-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const vp = document.getElementById('sim-viewport');
+      const tag = document.getElementById('sim-status-tag');
+      const rec = document.getElementById('sim-recommendation');
+      vp.classList.remove('sim-clear', 'sim-myopia', 'sim-astigmatism', 'sim-presbyopia');
+
+      if (cond === 'clear') {
+        vp.classList.add('sim-clear');
+        tag.textContent = 'VIEW: CLEAR 20/20';
+        rec.textContent = 'Tip: Get a quick yearly eye check to keep your eyes healthy.';
+      } else if (cond === 'myopia') {
+        vp.classList.add('sim-myopia');
+        tag.textContent = 'VIEW: BLURRY FAR AWAY';
+        rec.textContent = 'Fix: Everyday distance glasses or quick Laser Vision Correction.';
+      } else if (cond === 'astigmatism') {
+        vp.classList.add('sim-astigmatism');
+        tag.textContent = 'VIEW: NIGHT GLARE & SHADOWS';
+        rec.textContent = 'Fix: Anti-glare prescription lenses or Laser Vision Correction.';
+      } else {
+        vp.classList.add('sim-presbyopia');
+        tag.textContent = 'VIEW: HARD TO READ UP CLOSE';
+        rec.textContent = 'Fix: All-in-one reading + distance lenses or Clear Lens Care.';
+      }
+    }
+
+    // 4-Step Candidate Quiz
+    const quizSteps = [
+      { q: 'How old are you?', options: ['18 – 39', '40 – 54', '55+'] },
+      { q: 'What bothers your eyes the most?', options: ['Things far away look blurry', 'Glare or halos when driving at night', 'Small text is hard to read up close', 'Dry, tired, or screen-strained eyes'] },
+      { q: 'What would you like to do?', options: ['See clearly without glasses (Laser)', 'Get stylish new prescription glasses', 'Just get a full eye health checkup'] },
+      { q: 'Has your glasses prescription stayed the same for a year?', options: ['Yes, same prescription', 'No, it changed recently', 'Not sure / I do not wear glasses'] },
+    ];
+    let quizIndex = 0;
+    let quizAnswers = [];
+
+    function renderQuizStep() {
+      const container = document.getElementById('quiz-container');
+      const stepLabel = document.getElementById('quiz-step-label');
+      const pctLabel = document.getElementById('quiz-progress-pct');
+      const bar = document.getElementById('quiz-progress-bar');
+
+      if (quizIndex >= quizSteps.length) {
+        stepLabel.textContent = 'ASSESSMENT COMPLETE';
+        pctLabel.textContent = '100%';
+        bar.style.width = '100%';
+
+        let recommendation = 'Full Eye Exam';
+        let detail = 'A quick, complete eye checkup with Dr. Marcus Thorne is the best way to start.';
+        if (quizAnswers[2]?.includes('Laser') && quizAnswers[0] === '18 – 39') {
+          recommendation = 'Laser Vision Consultation';
+          detail = 'You look like a great match for quick, painless laser vision correction with Dr. Elena Vance.';
+        } else if (quizAnswers[2]?.includes('Laser') && quizAnswers[0] !== '18 – 39') {
+          recommendation = 'Cataract & Lens Care';
+          detail = 'Clear lens care can give you sharp vision for both driving and reading without glasses.';
+        } else if (quizAnswers[2]?.includes('glasses')) {
+          recommendation = 'Glasses Fitting & Styling';
+          detail = 'Get your exact prescription checked and try on lightweight frames with Soraia Klein.';
+        }
+
+        container.innerHTML = `
+          <div style="text-align:center;padding:16px 0;">
+            <span class="eyebrow">Best Match For You</span>
+            <h3 class="section-title" style="font-size:2.4rem;margin:12px 0;">${recommendation}</h3>
+            <p style="color:var(--muted);max-width:460px;margin:0 auto 28px;font-size:0.95rem;">${detail}</p>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+              <button onclick="openBooking('${recommendation}')" class="btn btn-primary">Book This Visit →</button>
+              <button onclick="resetQuiz()" class="btn btn-outline">Start Over</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const step = quizSteps[quizIndex];
+      const pct = Math.round(((quizIndex + 1) / quizSteps.length) * 100);
+      stepLabel.textContent = `STEP 0${quizIndex + 1} / 0${quizSteps.length}`;
+      pctLabel.textContent = `${pct}%`;
+      bar.style.width = `${pct}%`;
+
+      container.innerHTML = `
+        <h3 class="quiz-q">${step.q}</h3>
+        <div class="quiz-options">
+          ${step.options.map((opt) => `
+            <button onclick="selectQuizOption('${opt.replace(/'/g, "\\'")}')" class="quiz-opt">${opt}</button>
+          `).join('')}
+        </div>
+      `;
+    }
+    function selectQuizOption(opt) { quizAnswers[quizIndex] = opt; quizIndex++; renderQuizStep(); }
+    function resetQuiz() { quizIndex = 0; quizAnswers = []; renderQuizStep(); }
+
+    // 5. OPTICAL STORE
+    const products = [
+      { id: 'sabae-01', name: 'Aurelia Round', category: 'optical', material: 'titanium', origin: 'Ultra-Light Metal · All-Day Comfort', price: 180, colors: ['#C5A46D', '#141413', '#8C8984'], shape: 'round' },
+      { id: 'milano-04', name: 'Vespera Square', category: 'optical', material: 'acetate', origin: 'Classic Gloss Frame · Everyday Fit', price: 150, colors: ['#3D2B1F', '#141413', '#B89F81'], shape: 'architectural' },
+      { id: 'sol-09', name: 'Helios Aviator', category: 'sun', material: 'acetate', origin: 'Polarized Sunglasses · Full UV Protection', price: 210, colors: ['#141413', '#4A5D4E', '#6B4C3B'], shape: 'aviator' },
+      { id: 'kyoto-07', name: 'Kuro Slim', category: 'optical', material: 'titanium', origin: 'Featherweight Metal · Barely-There Feel', price: 195, colors: ['#141413', '#C5A46D'], shape: 'architectural' },
+      { id: 'riviera-02', name: 'Lumina Sun', category: 'sun', material: 'titanium', origin: 'Tinted Sun Lenses · Anti-Glare', price: 220, colors: ['#C5A46D', '#262523'], shape: 'round' },
+      { id: 'zurich-11', name: 'Classic Tortoise', category: 'optical', material: 'acetate', origin: 'Warm Tortoise Shell · Timeless Look', price: 165, colors: ['#5C3A21', '#141413', '#7A8471'], shape: 'round' },
+    ];
+
+    function frameSVG(shape, color) {
+      if (shape === 'round') {
+        return `<svg viewBox="0 0 260 100">
+          <circle cx="75" cy="50" r="32" fill="none" stroke="${color}" stroke-width="3.5"/>
+          <circle cx="185" cy="50" r="32" fill="none" stroke="${color}" stroke-width="3.5"/>
+          <path d="M107 48 Q130 38 153 48" fill="none" stroke="${color}" stroke-width="3"/>
+          <line x1="20" y1="46" x2="43" y2="48" stroke="${color}" stroke-width="3"/>
+          <line x1="217" y1="48" x2="240" y2="46" stroke="${color}" stroke-width="3"/>
+        </svg>`;
+      }
+      if (shape === 'aviator') {
+        return `<svg viewBox="0 0 260 100">
+          <path d="M40 34 Q75 28 110 38 Q106 78 72 78 Q42 74 40 34 Z" fill="${color}" fill-opacity="0.16" stroke="${color}" stroke-width="3.5"/>
+          <path d="M220 34 Q185 28 150 38 Q154 78 188 78 Q218 74 220 34 Z" fill="${color}" fill-opacity="0.16" stroke="${color}" stroke-width="3.5"/>
+          <line x1="104" y1="34" x2="156" y2="34" stroke="${color}" stroke-width="2.5"/>
+          <path d="M110 42 Q130 36 150 42" fill="none" stroke="${color}" stroke-width="2.5"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 260 100">
+        <rect x="42" y="26" width="68" height="48" rx="12" fill="none" stroke="${color}" stroke-width="4.5"/>
+        <rect x="150" y="26" width="68" height="48" rx="12" fill="none" stroke="${color}" stroke-width="4.5"/>
+        <path d="M110 44 Q130 38 150 44" fill="none" stroke="${color}" stroke-width="4"/>
+        <line x1="20" y1="40" x2="42" y2="42" stroke="${color}" stroke-width="3.5"/>
+        <line x1="218" y1="42" x2="240" y2="40" stroke="${color}" stroke-width="3.5"/>
+      </svg>`;
+    }
+
+    function renderProducts(filter = 'all') {
+      const grid = document.getElementById('product-grid');
+      const filtered = products.filter((p) => filter === 'all' || p.category === filter || p.material === filter);
+      grid.innerHTML = filtered.map((p) => `
+        <div class="product-card">
+          <div>
+            <div class="product-meta">
+              <span>${p.category} · ${p.material}</span>
+              <span>$${p.price}</span>
+            </div>
+            <div class="product-stage">${frameSVG(p.shape, p.colors[0])}</div>
+            <h3 class="product-name">${p.name}</h3>
+            <p class="product-origin">${p.origin}</p>
+            <div class="swatches">
+              ${p.colors.map((c) => `<span class="swatch" style="background:${c};"></span>`).join('')}
+            </div>
+          </div>
+          <button onclick="openProductModal('${p.id}')" class="btn btn-outline btn-sm" style="width:100%;" data-cursor="LENS">
+            Pick Lenses &amp; Buy →
+          </button>
+        </div>
+      `).join('');
+    }
+    renderProducts();
+
+    function filterProducts(filter, btn) {
+      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts(filter);
+    }
+
+    // Product Lens Configurator Modal
+    let activeProduct = null;
+    const lensOptions = [
+      { id: 'frame-only', label: 'Frame Only (No Prescription)', add: 0 },
+      { id: 'single-vision', label: 'Standard Prescription + Anti-Glare', add: 60 },
+      { id: 'blue-light', label: 'Screen & Blue-Light Protection', add: 90 },
+      { id: 'progressive', label: 'All-in-One Reading + Distance Lenses', add: 150 },
+    ];
+
+    function openProductModal(id) {
+      activeProduct = products.find((p) => p.id === id);
+      document.getElementById('modal-product-content').innerHTML = `
+        <span class="eyebrow">${activeProduct.origin}</span>
+        <h3 class="section-title" style="font-size:2rem;margin-bottom:18px;">${activeProduct.name}</h3>
+        <div class="product-stage" style="background:var(--surface);border:1px solid var(--border);">${frameSVG(activeProduct.shape, activeProduct.colors[0])}</div>
+        <label class="form-label" style="margin-bottom:10px;">Select Prescription Lens Package</label>
+        ${lensOptions.map((l, idx) => `
+          <label class="lens-option">
+            <span><input type="radio" name="lens-pkg" value="${l.id}" ${idx === 1 ? 'checked' : ''} onchange="updateModalPrice()" />${l.label}</span>
+            <span style="font-family:var(--font-mono);font-size:11px;color:var(--muted);">${l.add === 0 ? 'Included' : '+$' + l.add}</span>
+          </label>
+        `).join('')}
+        <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:18px;margin-top:20px;">
+          <div>
+            <span class="form-label" style="margin:0;">Total</span>
+            <span id="modal-total-price" style="font-family:var(--font-serif);font-size:2rem;">$${activeProduct.price + 60}</span>
+          </div>
+          <button onclick="addActiveToCart()" class="btn btn-primary">Add to Cart</button>
+        </div>
+      `;
+      document.getElementById('product-modal').classList.remove('hidden');
+    }
+    function updateModalPrice() {
+      const selectedId = document.querySelector('input[name="lens-pkg"]:checked').value;
+      const lens = lensOptions.find((l) => l.id === selectedId);
+      document.getElementById('modal-total-price').textContent = `$${activeProduct.price + lens.add}`;
+    }
+    function closeProductModal() { document.getElementById('product-modal').classList.add('hidden'); }
+
+    // 6. SHOPPING BAG
+    let cart = [];
+    function addActiveToCart() {
+      const selectedId = document.querySelector('input[name="lens-pkg"]:checked').value;
+      const lens = lensOptions.find((l) => l.id === selectedId);
+      cart.push({ name: activeProduct.name, lens: lens.label, price: activeProduct.price + lens.add });
+      closeProductModal();
+      renderCart();
+      openCart();
+    }
+    function renderCart() {
+      document.getElementById('cart-count').textContent = cart.length;
+      const container = document.getElementById('cart-items');
+      const subtotal = cart.reduce((s, i) => s + i.price, 0);
+      document.getElementById('cart-subtotal').textContent = `$${subtotal}`;
+
+      if (cart.length === 0) {
+        container.innerHTML = `<p style="color:var(--muted);text-align:center;padding:36px 0;font-size:0.92rem;">Your optical bag is currently empty.</p>`;
+        return;
+      }
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <div>
+            <div style="font-family:var(--font-serif);font-size:1.3rem;">${item.name}</div>
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">${item.lens}</div>
+            <div style="font-family:var(--font-mono);font-size:12px;margin-top:8px;">$${item.price}</div>
+          </div>
+          <button onclick="removeFromCart(${idx})" style="font-family:var(--font-mono);font-size:11px;color:var(--muted);">Remove</button>
+        </div>
+      `).join('');
+    }
+    renderCart();
+    function removeFromCart(idx) { cart.splice(idx, 1); renderCart(); }
+    function openCart() { document.getElementById('cart-drawer').classList.remove('hidden'); }
+    function closeCart() { document.getElementById('cart-drawer').classList.add('hidden'); }
+    function checkoutCart() {
+      if (cart.length === 0) return;
+      alert('Thank you for ordering with brandoptics! Our team will confirm your prescription and get your glasses ready shortly.');
+      cart = [];
+      renderCart();
+      closeCart();
+    }
+
+    function openMobileMenu() { document.getElementById('mobile-nav-drawer').classList.remove('hidden'); }
+    function closeMobileMenu() { document.getElementById('mobile-nav-drawer').classList.add('hidden'); }
+
+    // 7. BOOKING MODAL
+    function openBooking(preselectService) {
+      if (preselectService) {
+        const sel = document.getElementById('booking-service');
+        for (let opt of sel.options) {
+          if (opt.text === preselectService) opt.selected = true;
+        }
+      }
+      document.getElementById('booking-form').classList.remove('hidden');
+      document.getElementById('booking-confirmation').classList.add('hidden');
+      document.getElementById('booking-modal').classList.remove('hidden');
+    }
+    function closeBooking() { document.getElementById('booking-modal').classList.add('hidden'); }
+    function submitBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('booking-name').value;
+      const service = document.getElementById('booking-service').value;
+      const doctor = document.getElementById('booking-doctor').value;
+      const date = document.getElementById('booking-date').value;
+      document.getElementById('booking-form').classList.add('hidden');
+      document.getElementById('booking-confirmation').classList.remove('hidden');
+      document.getElementById('booking-summary').innerHTML =
+        `Thank you, <strong>${name}</strong>. Your <strong>${service}</strong> with <strong>${doctor}</strong> is reserved for <strong>${date}</strong>.`;
+    }
+  </script>
+</body>
+</html>
